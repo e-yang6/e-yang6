@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reads my GitHub contribution graph and redraws the rose in the matching mood. Standard library only.
+"""Reads my GitHub contribution graph and shows the rose card for the matching mood. Standard library only.
 
     python3 rose/mood.py --user e-yang6      # read the graph and redraw
     python3 rose/mood.py --mood thrilled     # or pick one
@@ -16,11 +16,12 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
 import urllib.request
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import card  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+MOODS = ("napping", "daydreaming", "curious", "focused", "thrilled")
 
 
 def get(url, body=None, **headers):
@@ -80,12 +81,13 @@ def mood_for(days):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--user", default=os.environ.get("GITHUB_REPOSITORY_OWNER"))
-    p.add_argument("--mood", choices=card.MOODS)
+    p.add_argument("--mood", choices=MOODS)
     a = p.parse_args()
     if not (a.mood or a.user):
         p.error("say whose graph to read: --user you")
     mood = a.mood or mood_for(load(a.user))
-    card.write(mood, os.path.dirname(os.path.abspath(__file__)))
+    for theme in ("light", "dark"):     # the cards are pre-rendered by src/model.py + src/card.py
+        shutil.copyfile(os.path.join(HERE, "cards", f"{mood}-{theme}.svg"), os.path.join(HERE, f"now-{theme}.svg"))
     print(f"mood: {mood}")
 
 
