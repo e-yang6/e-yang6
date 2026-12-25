@@ -15,7 +15,7 @@ from PIL import Image, ImageFont
 from sway import SECONDS, times
 
 NAME = "Ethan Yang"
-LINES = ["ECE @ UofT, building AI apps, FPGAs and music tools", "Sun Life, HackHive winner, DeltaHacks finalist"]
+LINES = ["ECE @ UofT, building AI, backends and FPGAs", "prev. Sun Life · 5x hackathon winner"]
 SAYS = {"dormant": None, "thirsty": "water me...", "budding": "something's growing", "full-bloom": "best day ever!!"}
 # while she is blooming she goes through these, each with its own face from model.py, one per loop
 PHRASES = [("locked in", "locked"), ("pushing code", "coding"), ("vibing", "music")]
@@ -154,7 +154,7 @@ def main():
         faces = [face_sheet(face, a.frames, 80) for _, face in PHRASES] if mood == "blooming" else []
         for theme in THEMES:
             path = os.path.join(a.out, "%s-%s.svg" % (mood, theme))
-            with open(path, "w") as f:
+            with open(path, "w", encoding="utf-8") as f:
                 f.write(draw(mood, theme, art, font, faces))
         print("%s: %d frames, %d KB" % (mood, len(times(mood)), os.path.getsize(path) // 1024))
 
