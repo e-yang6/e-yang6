@@ -1,3 +1,12 @@
+<p>
+  <a href="https://ethanyang.dev/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="rose/now-dark.svg">
+      <img alt="Ethan Yang, ECE @ UofT. Beside the name is Rosie, a 3D red rose in a little cream pot with a face, whose mood follows my commits." src="rose/now-light.svg" width="830">
+    </picture>
+  </a>
+</p>
+
 ### hey, i'm ethan <img src="https://user-images.githubusercontent.com/1303154/88677602-1635ba80-d120-11ea-84d8-d263ba5fc3c0.gif" width="24px" alt="hi">
 - second year computer engineering student at [uoft](https://www.utoronto.ca/)
 - prev api development intern at [sun life](https://www.sunlife.ca/en/)
