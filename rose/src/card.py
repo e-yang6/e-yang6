@@ -15,7 +15,7 @@ from PIL import Image, ImageFont
 from sway import SECONDS, times
 
 NAME = "Ethan Yang"
-LINES = ["ECE @ UofT, building AI, backends and FPGAs", "prev. Sun Life · 5x hackathon winner"]
+LINES = ["ECE @ UofT · building AI, backends and FPGAs", "prev. Sun Life · 5x hackathon winner"]
 SAYS = {"dormant": None, "thirsty": "water me...", "budding": "something's growing", "full-bloom": "best day ever!!"}
 # while she is blooming she goes through these, each with its own face from model.py, one per loop
 PHRASES = [("locked in", "locked"), ("pushing code", "coding"), ("vibing", "music")]
