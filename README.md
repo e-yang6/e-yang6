@@ -1,10 +1,10 @@
 <p>
-  <picture>
-    <source media="(min-width: 501px) and (prefers-color-scheme: dark)" srcset="mochi-dark.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="mochi-dark-phone.svg">
-    <source media="(max-width: 500px)" srcset="mochi-light-phone.svg">
-    <img alt="Mochi, whose mood follows my commits" src="mochi-light.svg" width="830">
-  </picture>
+  <a href="https://ethanyang.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="rose/now-dark.svg">
+      <img alt="Ethan Yang, computer engineering at UofT. Beside the name is a red rose whose mood follows my commits." src="rose/now-light.svg" width="830">
+    </picture>
+  </a>
 </p>
 
 ### hey, i'm ethan <img src="https://user-images.githubusercontent.com/1303154/88677602-1635ba80-d120-11ea-84d8-d263ba5fc3c0.gif" width="24px" alt="hi">

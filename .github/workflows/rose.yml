@@ -1,0 +1,25 @@
+name: rose
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: rose
+jobs:
+  mood:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the contribution graph and redraw the rose
+        run: python3 rose/mood.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit only if the mood changed
+        run: |
+          git add rose/now-light.svg rose/now-dark.svg
+          if git diff --cached --quiet; then echo "same mood"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "The rose changed its mood"
+          git push
