@@ -1,8 +1,8 @@
 <p>
   <a href="https://ethanyang.dev/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="rose/now-dark.svg">
-      <img alt="Ethan Yang, ECE @ UofT. Beside the name is Rosie, a 3D red rose in a little cream pot with a face, whose mood follows my commits." src="rose/now-light.svg" width="830">
+      <source media="(prefers-color-scheme: dark)" srcset="rose/cards/blooming-dark.svg">
+      <img alt="Ethan Yang, ECE @ UofT. Beside the name is Rosie, a 3D red rose in a little cream pot with a face, bopping to a beat." src="rose/cards/blooming-light.svg" width="830">
     </picture>
   </a>
 </p>

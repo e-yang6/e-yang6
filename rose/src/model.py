@@ -244,19 +244,11 @@ def coding(parent, ink, glint):
 
 
 def music(parent, ink, glint):
-    """Eyes shut, singing along, with notes floating off her."""
+    """Eyes shut, singing along."""
     happy_eyes(parent, ink)
     mouth = [(0.075 * math.cos(a), MOUTH_Z + 0.02 + (0.09 if math.sin(a) < 0 else 0.012) * math.sin(a)) for a in (i / 32 * TAU for i in range(32))]
     patch(mouth, material("inside", "#7d2226", 0.5), parent)
     stroke(mouth + mouth[:1], 0.02, ink, parent, 0.012)
-    red = material("note", "#c8102e", 0.35, Coat_Weight=0.6)
-    for x, z, size, beamed in ((0.44, EYE_Z + 0.1, 1.0, False), (-0.47, EYE_Z + 0.02, 0.85, True)):
-        heads = [(x, z)] + ([(x + 0.11 * size, z + 0.03 * size)] if beamed else [])
-        for hx, hz in heads:
-            patch([(hx + 0.042 * size * math.cos(a) * 1.25, hz + 0.03 * size * math.sin(a)) for a in (i / 24 * TAU for i in range(24))], red, parent, 0.02)
-            stroke([(hx + 0.05 * size, hz + 0.005), (hx + 0.05 * size, hz + 0.19 * size)], 0.013, red, parent, 0.02)
-        top = [(hx + 0.05 * size, hz + 0.19 * size) for hx, hz in heads]
-        stroke(top if beamed else [top[0], (top[0][0] + 0.06 * size, top[0][1] - 0.06 * size)], 0.016, red, parent, 0.02)
     cheeks(parent)
 
 
