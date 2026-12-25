@@ -1,6 +1,6 @@
 # Rosie
 
-My profile picture's rose, in 3D, in a little pot with a face. On my profile she bops to a beat, nodding her bloom, cycling through *in the zone*, *pushing commits* and *vibing*, with a new face for each.
+My profile picture's rose, in 3D, in a little pot with a face. On my profile she bops to a beat, nodding her bloom, cycling through *locked in*, *pushing code* and *vibing*, with a new face for each.
 
 ## Changing her
 

@@ -18,7 +18,7 @@ NAME = "Ethan Yang"
 LINES = ["ECE @ UofT, building AI apps, FPGAs and music tools", "Sun Life, HackHive winner, DeltaHacks finalist"]
 SAYS = {"dormant": None, "thirsty": "water me...", "budding": "something's growing", "full-bloom": "best day ever!!"}
 # while she is blooming she goes through these, each with its own face from model.py, one per loop
-PHRASES = [("in the zone", "locked"), ("pushing commits", "coding"), ("vibing", "music")]
+PHRASES = [("locked in", "locked"), ("pushing code", "coding"), ("vibing", "music")]
 # a pale rose by day; by night the black behind the profile picture's rose
 THEMES = {"light": dict(bg="#f6e3e1", ink="#2a0d12", muted="#6e4a51", bubble="#ffffff", said="#2a0d12"),
           "dark": dict(bg="#140b0e", ink="#f6e3e1", muted="#b59ba1", bubble="#f6e3e1", said="#2a0d12")}
