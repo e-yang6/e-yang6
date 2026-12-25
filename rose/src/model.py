@@ -2,11 +2,11 @@
 """Rosie in 3D: models the profile picture's rose, in a little pot with a face, and renders one loop per mood.
 sway.py works out how she moves and how her stem, petals and leaves follow; this draws it.
 
-    blender -b --python model.py -- thrilled --out frames          # every frame of one mood
-    blender -b --python model.py -- focused --out frames --only 0  # a single frame
-    blender -b --python model.py -- focused --face locked          # one of her changing expressions, on its own
+    blender -b --python model.py -- full-bloom --out frames        # every frame of one mood
+    blender -b --python model.py -- blooming --out frames --only 0 # a single frame
+    blender -b --python model.py -- blooming --face locked         # one of her changing expressions, on its own
 
-(or `pip install bpy` and run it with python.) When she is focused her face keeps changing, so the pot is
+(or `pip install bpy` and run it with python.) When she is blooming her face keeps changing, so the pot is
 rendered without one and each face in FACES is a separate see-through layer, which card.py lays on top.
 Everything else is a holdout in those layers, so a leaf or headphone that goes behind her is hidden there too.
 """
@@ -268,28 +268,32 @@ def face(mood, parent):
     glint = material("glint", "#ffffff", 0.2, Emission_Color=(1, 1, 1, 1), Emission_Strength=0.6)
     for side in (-1, 1):
         x = side * EYE_X
-        if mood == "thrilled":                       # ^ ^, drawn below
-            continue
-        if mood == "napping":
+        if mood == "dormant":
             stroke(arc(x, EYE_Z, 0.1, 0.055), 0.024, ink, parent)
-        else:                                        # open eyes, looking somewhere
-            r = 0.095 if mood == "curious" else 0.08
-            eye = ball("eye", on_pot(x, EYE_Z, -0.015), r, ink, parent, 1.15)
-            eye.scale[1] = 0.35
-            eye.rotation_euler[2] = math.asin(x / outside(EYE_Z))
-            dx, dz = (0.025, 0.038) if mood == "curious" else (-0.027, 0.038)
-            ball("glint", on_pot(x + dx, EYE_Z + dz, 0.022), r * 0.3, glint, parent)
-    if mood == "thrilled":
-        happy_eyes(parent, ink)
+            continue
+        r = {"thirsty": 0.07, "budding": 0.085, "full-bloom": 0.1}[mood]   # open eyes
+        eye = ball("eye", on_pot(x, EYE_Z, -0.015), r, ink, parent, 1.15)
+        eye.scale[1] = 0.35
+        eye.rotation_euler[2] = math.asin(x / outside(EYE_Z))
+        ball("glint", on_pot(x - side * 0.02 + 0.006, EYE_Z + 0.036, 0.022), r * 0.3, glint, parent)
+        if mood == "full-bloom":                     # sparkling: a second, smaller glint
+            ball("glint", on_pot(x + side * 0.03, EYE_Z - 0.03, 0.022), r * 0.16, glint, parent)
+        if mood == "thirsty":                        # heavy lids
+            stroke([(x - side * 0.1, EYE_Z + 0.105), (x + side * 0.08, EYE_Z + 0.06)], 0.02, ink, parent, 0.02)
+    if mood == "full-bloom":
         mouth = [(0.12 * math.cos(a), MOUTH_Z + 0.04 + (0.14 if math.sin(a) < 0 else 0.0) * math.sin(a)) for a in (i / 40 * TAU for i in range(40))]
         patch(mouth, material("inside", "#7d2226", 0.5), parent)
         patch(oval(0, MOUTH_Z - 0.055, 0.06, 0.03), material("tongue", "#ff8d94", 0.4), parent, 0.02)
         stroke(mouth + mouth[:1], 0.021, ink, parent)
-    elif mood == "curious":
-        stroke([(0.04 * math.cos(a), MOUTH_Z + 0.05 * math.sin(a)) for a in (i / 24 * TAU for i in range(25))], 0.022, ink, parent)
+    elif mood == "thirsty":                          # a wobbly, parched little mouth, and a bead of sweat
+        stroke([(-0.07 + 0.14 * i / 16, MOUTH_Z + 0.02 + 0.012 * math.sin(i / 16 * 3 * TAU)) for i in range(17)], 0.02, ink, parent)
+        drop = [(0.43 + 0.04 * math.cos(a) * (1 - max(math.sin(a), 0) * 0.85), EYE_Z + 0.08 + 0.05 * math.sin(a) + 0.03 * max(math.sin(a), 0))
+                for a in (i / 32 * TAU for i in range(32))]
+        patch(drop, material("sweat", "#8fd3ff", 0.1, Emission_Color=rgb("#bfe8ff"), Emission_Strength=0.2), parent, 0.02)
+    elif mood == "budding":
+        stroke(arc(0, MOUTH_Z + 0.02, 0.05, 0.03), 0.022, ink, parent)
     else:
-        w = {"napping": 0.065, "daydreaming": 0.085}[mood]
-        stroke(arc(0, MOUTH_Z + 0.025, w, 0.06 * w / 0.1), 0.024, ink, parent)
+        stroke(arc(0, MOUTH_Z + 0.025, 0.065, 0.04), 0.024, ink, parent)
     cheeks(parent)
 
 
@@ -479,7 +483,7 @@ def build(mood, samples, scale, only_face=None):
     looks, eyes = empty("looks", body), None
     if only_face:
         eyes = FACES[only_face](looks, material("ink", "#160a0c", 0.3), material("glint", "#ffffff", 0.2, Emission_Color=(1, 1, 1, 1), Emission_Strength=0.6))
-    elif mood != "focused":
+    elif mood != "blooming":
         face(mood, looks)
 
     bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0))
@@ -537,7 +541,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("mood", choices=SECONDS)
     p.add_argument("--out", default="frames")
-    p.add_argument("--face", choices=FACES, help="just this face, for focused")
+    p.add_argument("--face", choices=FACES, help="just this face, for blooming")
     p.add_argument("--only", type=int, nargs="*", help="just these frames")
     p.add_argument("--samples", type=int, default=32)
     p.add_argument("--scale", type=int, default=100, help="percent of full size")

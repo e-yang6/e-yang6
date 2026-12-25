@@ -2,21 +2,21 @@
 """Picks the card that matches my recent GitHub activity. Standard library only.
 
     python3 rose/mood.py --user e-yang6           # reads the contribution graph
-    python3 rose/mood.py --mood thrilled          # or choose one
+    python3 rose/mood.py --mood full-bloom        # or choose one
 
-  napping      nothing for four days or more
-  daydreaming  nothing for two or three days
-  curious      a light day
-  focused      a normal day, at least the median of the last year
-  thrilled     a day in the top 10% of the last year
+  dormant      nothing for four days or more
+  thirsty      nothing for two or three days
+  budding      a light day
+  blooming     a normal day, at least the median of the last year
+  full-bloom   a day in the top 10% of the last year
 
-The moods and how they are read from the graph come from Mochi, https://github.com/sohamd22/mochi-github
+The way the moods are read from the graph comes from Mochi, https://github.com/sohamd22/mochi-github
 (MIT, Copyright (c) 2026 Soham Daga; see MOCHI-LICENSE).
 """
 import argparse, datetime as dt, json, os, re, shutil, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MOODS = ("napping", "daydreaming", "curious", "focused", "thrilled")
+MOODS = ("dormant", "thirsty", "budding", "blooming", "full-bloom")
 
 
 def get(url, body=None, **headers):
@@ -59,14 +59,14 @@ def read(days):
     counts = [days[d] for d in sorted(days)][::-1]                 # today first
     gap = next((i for i, c in enumerate(counts) if c), len(counts))
     if gap >= 4:
-        return "napping"
+        return "dormant"
     if gap >= 2:
-        return "daydreaming"
+        return "thirsty"
     active = sorted(c for c in counts if c)
     share = lambda s: active[min(len(active) - 1, int(len(active) * s))]
     if counts[gap] >= max(share(0.9), 2):
-        return "thrilled"
-    return "focused" if counts[gap] >= share(0.5) else "curious"
+        return "full-bloom"
+    return "blooming" if counts[gap] >= share(0.5) else "budding"
 
 
 def main():
