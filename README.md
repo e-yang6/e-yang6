@@ -12,6 +12,6 @@ https://ethanyang.dev
 
 - b.a.sc. computer engineering @ uoft
 - building ai apps, backends + fpgas
-- also enjoy making music + playing volleyball
+- also making music + playing volleyball
 
 feel free to look around! 😼
